@@ -31,6 +31,6 @@ def generateJwtToken(data:dict):
 
 ##Function to get current user email 
 def getCurrentUserEmail(token = Depends(oauth2_scheme)):
-    payload = jwt.decode(token, SECRET_KEY, algorithm = ALGORITHM)
+    payload = jwt.decode(token, SECRET_KEY, algorithms = [ALGORITHM])
     email = payload.get("sub")
     return email
